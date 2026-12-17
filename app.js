@@ -201,7 +201,7 @@ function viewExplore(cat='all'){
       <div class="mapbox card"><div id="map"></div></div>
       <div class="placelist">${items}</div>
     </div>
-    <div class="note">Pins come from OpenStreetMap. Town Center / Meadow Village (arena, rentals, food) is about 9 miles from Mountain Village (resort), and the house is further south on Beaver Creek Rd. "Approx. pin" means street-level only. Opening hours and prices are in the linked notes, so re-check before going.</div>
+    <div class="note">Pins come from OpenStreetMap. Town Center / Meadow Village (arena, rentals, food) is about 9 miles from Mountain Village (resort), and the house is further south in the canyon. "Approx. pin" means street-level only. Opening hours and prices are in the linked notes, so re-check before going.</div>
   </div>`;
 }
 function bindExplore(){
@@ -250,7 +250,7 @@ const TRAVEL_NAV = [['quick','Quick facts'],['airport','Airport'],['show','Show 
 function viewTravel(){
   const T = TRAVEL;
   const mapQ = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-  const places = T.quick.places.map(([n,addr,from,q,warn]) => `<li class="qp"><div class="qp-n">${n}</div><div class="qp-a"><a href="${mapQ(q)}" target="_blank" rel="noopener">${addr} ${ico('ext')}</a></div><div class="qp-d">${from}${warn?' '+flagTag('Estimate'):''}</div></li>`).join('');
+  const places = T.quick.places.map(([n,addr,from,q,warn]) => `<li class="qp"><div class="qp-n">${n}</div><div class="qp-a">${q?`<a href="${mapQ(q)}" target="_blank" rel="noopener">${addr} ${ico('ext')}</a>`:addr}</div><div class="qp-d">${from}${warn?' '+flagTag('Estimate'):''}</div></li>`).join('');
   const qrides = T.quick.rides.map(([tag,cls,t,d]) => `<li><span class="tag ${cls}">${tag}</span><div><b>${t}</b><span class="d">${d}</span></div></li>`).join('');
   const airport = T.airport.map(o => `<section class="card oc ${o.pick?'pick':''}">
       <div class="oc-top"><span class="tag ${o.pick?'ok':'mid'}">${o.tag}</span></div>
@@ -271,7 +271,7 @@ function viewTravel(){
 
     <div class="more-div"><span>More detail</span></div>
 
-    ${secHead('airport','plane','From the airport','How the group gets from BZN to 397 Beaver Creek Rd')}
+    ${secHead('airport','plane','From the airport','How the group gets from BZN to the house')}
     <div class="optcards">${airport}</div>
 
     ${secHead('show','music','Show nights','Listed 5–11 pm each night. Gate and set times are still TBA')}

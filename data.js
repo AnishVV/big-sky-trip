@@ -15,7 +15,7 @@ const WHEN = [
 const TASKS = [
   // ---- Done ----
   {id:1,  w:'now', g:'Festival', t:'Book festival tickets (2-day)', done:true, cost:'$420', note:'Flicket, final sale. 21+ with photo ID', links:[['Experts Only Big Sky','https://expertsonlybigsky.com/']]},
-  {id:2,  w:'now', g:'Lodging',  t:'Book lodging: The House that Jack Built', done:true, note:'$8,904 for 4 nights. Fri Mar 12 3 PM to Tue Mar 16 10 AM'},
+  {id:2,  w:'now', g:'Lodging',  t:'Book lodging (the house)', done:true, note:'$8,904 for 4 nights. Fri Mar 12 3 PM to Tue Mar 16 10 AM'},
   {id:26, w:'now', g:'Travel',   t:'Book rental cars', done:true, note:'AWD / winter tires, ~3 cars for the group'},
   // ---- Your checklist (each person) ----
   {id:8,  w:'feb', g:'Travel',   t:'Book flights into BZN (in Fri Mar 12, out Tue Mar 16)', cost:'~$500 or ~40k pts', note:'Airbnb check-in is Fri 3 PM, check-out Tue 10 AM. Allow ~1h15 drive from BZN. Points break-even is about 1.25¢/pt', links:[['Google Flights: LA (LAX, BUR, LGB)','https://www.google.com/travel/flights?q=Flights+from+LAX,BUR,LGB+to+BZN+on+2027-03-12+through+2027-03-16'],['Google Flights: DFW (DFW, DAL)','https://www.google.com/travel/flights?q=Flights+from+DFW,DAL+to+BZN+on+2027-03-12+through+2027-03-16'],['Google Flights: Edison (EWR, PHL)','https://www.google.com/travel/flights?q=Flights+from+EWR,PHL+to+BZN+on+2027-03-12+through+2027-03-16'],['PointsYeah: LAX','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=LAX&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: BUR','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=BUR&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: LGB','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=LGB&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: DFW','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=DFW&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: DAL','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=DAL&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: EWR','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=EWR&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false'],['PointsYeah: PHL','https://www.pointsyeah.com/search?cabins=Economy&cabin=Economy&tripType=2&adults=1&children=0&departure=PHL&arrival=BZN&departDate=2027-03-12&departDateSec=2027-03-12&returnDate=2027-03-16&returnDateSec=2027-03-16&multiday=false']]},
@@ -41,7 +41,7 @@ const TASKS = [
 const ITINERARY = [
   {date:'Fri Mar 12', short:'Mar 12', items:[
     {icon:'plane', t:'Arrive in Bozeman (BZN)', sub:'Flight + rental car', note:'Big Sky is ~51 mi / 1h15 south. Winter tires or AWD recommended.', flag:true, flagText:'Flights not booked'},
-    {icon:'home', t:'Check into Airbnb', sub:'Big Sky, MT', note:'The House that Jack Built, 397 Beaver Creek Rd. Check-in 3:00 PM.'},
+    {icon:'home', t:'Check into Airbnb', sub:'Big Sky, MT', note:'The address is in the group chat. Check-in 3:00 PM.'},
     {icon:'cart', t:'Stock the kitchens', sub:'Roxy\'s Market, Town Center', note:'Open 8 am–9 pm daily. Two full kitchens in the house.'}
   ]},
   {date:'Sat Mar 13', short:'Mar 13', items:[
@@ -66,7 +66,7 @@ const BUDGET = {
   perPerson:2453, people:14, lodgingTotal:8904, paid:420,
   lines:[ // base scenario, per person
     ['Festival ticket (2-day)',420,'Already bought'],
-    ['Lodging (4 nights, $8,904 / 14)',636,'The House that Jack Built'],
+    ['Lodging (4 nights, $8,904 / 14)',636,'The house'],
     ['Flight',500,'or ~40k points'],
     ['Lift tickets (Ikon Session, 2-day)',370,'"from" price; Tram not included'],
     ['Gear rental (2 days)',100,'$50/day'],
@@ -96,7 +96,7 @@ const BUDGET = {
 
 const BOOKINGS = [
   {item:'Festival tickets', status:'Booked', detail:'2-day pass via Flicket, $420 each. Final sale.', cost:'$420 pp'},
-  {item:'Lodging', status:'Booked', detail:'The House that Jack Built, 397 Beaver Creek Rd. Fri Mar 12 3 PM → Tue Mar 16 10 AM. 4.96★ (77 reviews). 6 BR, sleeps 16 (4 kings + 2 bunk rooms of 4). Two kitchens.', cost:'$8,904 total', href:'https://www.airbnb.com/rooms/41831383'},
+  {item:'Lodging', status:'Booked', detail:'Fri Mar 12 3 PM → Tue Mar 16 10 AM. Address and booking details are in the group chat. 6 BR, sleeps 16 (4 kings + 2 bunk rooms of 4). Two kitchens.', cost:'$8,904 total'},
   {item:'Flights', status:'Not booked', detail:'Into Bozeman (BZN) Fri Mar 12, out Tue Mar 16. Cash ~$500 or ~40k points (≈1.25¢/pt break-even).', cost:'~$500 pp'},
   {item:'Rental cars', status:'Not booked', detail:'~3 cars for 14 (about 5 each). Estimate $452.84/car + ~$80 gas & parking. AWD / winter tires.', cost:'$114 pp'},
   {item:'Lift tickets', status:'Not booked', detail:'Ikon Session 2-day $369 adult (tram not included; passes appear to stop selling Dec 10) vs ~$200/day weekend window. No official Mar 13–14 price found.', cost:'$300–400 pp', flag:'Check shop.bigskyresort.com'},
@@ -180,7 +180,7 @@ const TRAVEL = {
      places: [name, address, 'from the house', maps query, unverified?] */
   quick:{
     places:[
-      ['The house','397 Beaver Creek Rd, off US-191 in Gallatin Canyon (mail: Gallatin Gateway, MT 59730)','Home base. Free garage. Not walkable to anything','397 Beaver Creek Rd, Gallatin Gateway, MT 59730'],
+      ['The house','Address is in the group chat (in Gallatin Canyon, off US-191)','Home base. Free garage. Not walkable to anything'],
       ['Airport (BZN)','850 Gallatin Field Rd, Belgrade, MT 59714','45–60 min drive; 1.5–2 h in snow','Bozeman Yellowstone International Airport, 850 Gallatin Field Rd, Belgrade, MT',true],
       ['Show: Big Sky Events Arena','450 Aspen Leaf Dr, Town Center, MT 59716','About 10–15 min drive','Big Sky Events Arena, 450 Aspen Leaf Dr, Big Sky, MT',true],
       ['Ski: Big Sky Resort','50 Big Sky Resort Rd, Mountain Village, MT 59716','About 10–15 min drive (listing)','Big Sky Resort, 50 Big Sky Resort Rd, Big Sky, MT',true],
@@ -192,7 +192,7 @@ const TRAVEL = {
       ['No','bad','Uber / Lyft','The resort says they are not available in Big Sky. Do not count on them.'],
       ['Yes','ok','Own car (plan: 3 AWD cars)','Needed anyway: the house is not walkable to the arena or the resort. Pick a sober driver for show nights.'],
       ['Maybe','mid','Taxi','Lone Peak Taxi 406-640-2865 (AWD). Late hours for show nights are unverified, so book ahead.'],
-      ['Free','ok','Skyline bus + Big Sky Connect','Buses run until 12:45 am from Town Center; Connect (on demand) until 11 pm. Neither is confirmed to reach Beaver Creek Rd.'],
+      ['Free','ok','Skyline bus + Big Sky Connect','Buses run until 12:45 am from Town Center; Connect (on demand) until 11 pm. Neither is confirmed to reach the house.'],
       ['None','bad','Public transit from BZN','Skyline does not serve the airport. Use a rental car or the Big Sky Shuttle.']
     ],
     /* road facts people ask first */
@@ -207,7 +207,7 @@ const TRAVEL = {
   rides:[
     ['Best','ok','Own car, sober driver','Simplest. Free garage at the house. Pick the driver before each show night. The canyon in the dark in March needs care.'],
     ['Backup','mid','Pre-booked taxi or shuttle',`${telLink('406-640-2865','Lone Peak Taxi')} (AWD, airport transfers), Big Sky Bound (listed 24 h) and ${telLink('406-551-3553','Mountain & Canyon Cab')} (unverified). Get a reservation number and confirm the late pickup price. Late hours are unverified.`],
-    ['Short hop','mid','Skyline Connect (free, on demand)','Town Center until 11 pm, from the arena area to lodging in Town Center or Meadow. Not confirmed to reach Beaver Creek Rd.'],
+    ['Short hop','mid','Skyline Connect (free, on demand)','Town Center until 11 pm, from the arena area to lodging in Town Center or Meadow. Not confirmed to reach the house.'],
     ['Unlikely','bad','Skyline Route 4 bus','Leaves Town Center until 12:45 am, but the last timed run to the canyon end (Buck\'s T-4) is 9:56 pm, then request-stop only. A show ending at 11 pm likely misses it.'],
     ['Unknown','mid','EO Express shuttle','Listed as Bozeman to the arena only, no return leg. Pickup points and times come "closer to the event".'],
     ['No','bad','Uber / Lyft','Big Sky Resort says they are not available. Do not count on them.']
@@ -236,7 +236,7 @@ const TRAVEL = {
     ['Skyline local buses','Free, 7 days, Nov 23 to Apr 11. Routes 3 and 4 link Town Center, Meadow Village and Mountain Village; the last Town Center departure is 12:45 am.'],
     ['Big Sky Connect','Free on-demand rides. Town Center, Meadow and Confluence 6 am–11 pm; Mountain Village 7:30 am–9:30 pm. Booked in the Connect app.'],
     ['Link to Bozeman','$5 cash, exact fare. Bozeman to Big Sky only, not the airport.'],
-    ['Near the house','No confirmed stop on Beaver Creek Rd. Nearest listed canyon stops are Buck\'s T-4 and Whitewater Inn.']
+    ['Near the house','No confirmed stop near the house. Nearest listed canyon stops are Buck\'s T-4 and Whitewater Inn.']
   ],
   parking:[
     ['Arena','Not published. A 2019 paid lot on Simkins and Aspen Leaf was $20 cash, so treat as outdated. A map for accessible parking is due before the event.', true],
@@ -270,7 +270,7 @@ const TRAVEL = {
     ['Big Sky Shuttle','866-661-6836','866-661-6836','Airport transfers. Book ahead'],
     ['Lone Peak Taxi','406-640-2865','406-640-2865','AWD taxi. Late hours unverified'],
     ['Mountain & Canyon Cab','406-551-3553','406-551-3553','On-call taxi in Big Sky. Name and airport service unverified'],
-    ['Skyline Bus','406-995-6287','406-995-6287','Ask about stops near Beaver Creek Rd'],
+    ['Skyline Bus','406-995-6287','406-995-6287','Ask about stops near the house'],
     ['Ski Patrol','406-995-5880','406-995-5880','Or any lift terminal. Emergencies: 911'],
     ['Resort Mountain Services','800-548-4486','800-548-4486','Tickets, passes, lessons']
   ],
@@ -278,7 +278,7 @@ const TRAVEL = {
     'Arena parking map and lot rules (email events@theoutlawpartners.com)',
     'EO Express pickup points, times and whether it runs back',
     'Gate and set times, so the late-night window is not sized yet',
-    'Whether Skyline or Connect stops near Beaver Creek Rd',
+    'Whether Skyline or Connect stops near the house',
     'The real BZN → house drive time. Sources disagree on where the house sits along US-191',
     'Whether any taxi will take a late pickup on Mar 13–14'
   ]
@@ -302,7 +302,6 @@ const EXPLORE = [
   {cat:'food', name:'Niseko Ramen', sub:'Big Sky', note:'Ask about hidden stock. Not pinned yet.', ll:[45.259,-111.307], area:true, q:'Niseko Ramen, Big Sky, MT'},
   {cat:'food', name:'Blindside Burger', sub:'47 Town Center Ave D1', note:'Smash burgers and shakes. Check veggie options and March hours. Pin is the building address.', ll:[45.26026,-111.30728], approx:true, q:'Blindside Burger, 47 Town Center Ave, Big Sky, MT'},
   {cat:'food', name:'The Rocks Tasting Room & Liquor Store', r:'Rated 4.7 (162)', sub:'33 Lone Peak Dr #102', note:'Liquor store, 406-995-2066. Reported to be moving into the former Cave Spirits space (OSM still shows The Cave at 45.2600,-111.3036), so confirm the address.', ll:[45.26027,-111.30998], approx:true, flag:true, flagText:'Address may change', q:'The Rocks Tasting Room & Liquor Store, 33 Lone Peak Dr, Big Sky, MT'},
-  {cat:'stay', name:'The House that Jack Built', sub:'397 Beaver Creek Rd', note:'Booked. 10–15 min to the resort; not in Town Center. Pin is on Beaver Creek Rd, not the exact lot.', ll:[45.2091,-111.2947], approx:true, q:'397 Beaver Creek Rd, Big Sky, MT'},
   {cat:'go', name:'Bozeman Yellowstone Intl Airport (BZN)', sub:'Belgrade, MT · ~1 hr drive from Big Sky', note:'Arrival airport. Rental cars and shuttles here.', ll:[45.7835,-111.1570], q:'Bozeman Yellowstone International Airport'},
   // ---- Added from the POI note. ll from OSM (Overpass named node or exact address). No ll = not found in OSM, so left unpinned rather than guessed.
   // far:true = Bozeman side, excluded from the default map zoom.
